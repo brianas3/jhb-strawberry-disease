@@ -1,0 +1,44 @@
+{
+  "input_rows": 6644,
+  "input_manifest_sha256": "2c2642b05c798c103777d3597f600d48f68e6d8eb4196a582f4ba8e58dd4e385",
+  "unlisted_images": [
+    "JHB training dataset/13. Rhizopus Fruit Rot/Ipflufenoquin, Novel Dihydroorotate Dehydrogenase Inhibitor_ Efficacy Against Strawberry Diseases and Docking Simulations via AlphaFold2 and Autodock Vina _ bioRxiv.gif"
+  ],
+  "clean_rows": 4358,
+  "original_splits": {
+    "test": 471,
+    "train": 5693,
+    "val": 480
+  },
+  "clean_splits": {
+    "test": 652,
+    "train": 3051,
+    "val": 655
+  },
+  "exact_duplicate_groups": 2176,
+  "exact_duplicate_images": 4364,
+  "exact_cross_label_groups": 39,
+  "exact_cross_original_split_groups": 600,
+  "phash_threshold": 6,
+  "phash_candidate_pairs": 382,
+  "phash_cross_label_pairs": 39,
+  "phash_cross_original_split_pairs": 23,
+  "excluded_by_reason": {
+    "exact_label_conflict": 89,
+    "exact_duplicate_same_label": 2138,
+    "group_label_conflict_pending_review": 59
+  },
+  "groups_cross_clean_splits": 0,
+  "sha256_cross_clean_splits": 0,
+  "low_support_classes": [
+    1,
+    2,
+    5,
+    6,
+    10,
+    12,
+    13,
+    14,
+    15
+  ]
+}

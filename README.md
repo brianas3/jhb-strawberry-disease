@@ -1,5 +1,59 @@
 # JHB 草莓病害影像分類：目前進度
 
+## 病害辨識與藥品查詢 API
+
+在專案根目錄執行以下 PowerShell 指令。從 Supabase Dashboard 複製專案的
+publishable key，或使用舊版 `anon` key。
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:SUPABASE_URL = 'https://keboporvyptymosnrcdv.supabase.co'
+$env:SUPABASE_KEY = Read-Host 'Supabase publishable key'
+.venv/Scripts/python.exe -m uvicorn src.api:app
+```
+
+啟動後開啟 http://127.0.0.1:8000/docs 可互動測試。第一次辨識會載入
+`models/probe_best.joblib`，並從 Hugging Face 下載 `facebook/dinov2-small`（已有快取時可使用快取）。
+API 使用原圖、水平翻轉、垂直翻轉、旋轉 90 度四種視角，平均溫度校準後的機率。
+
+- `POST /api/predict` 接收 multipart 的 `file` 欄位，回傳 Top 3 和每種病害的治療資料。圖片上限為 10 MiB、2,500 萬像素。
+- `POST /api/treatment/multi` 接收 1 至 15 筆含 `model_label` 與 `probability` 的預測，依 0 至 1 的數值機率排序，回傳最多 3 筆。
+
+目前模型只能對輸入圖片做 15 種草莓病害之間的相對分類，尚未具備非草莓圖片拒絕能力。
+非草莓照片、圖表或看不清病徵的照片也可能得到高分。最高預測機率無法用來判斷
+圖片是否含有草莓。圖片辨識成功的回應最外層含有以下欄位：
+
+- `image_suitability_status: "not_evaluated"` 表示尚未評估圖片是否適合草莓病害辨識。
+- `prediction_use: "research_only"` 表示前三名病害與機率僅供研究使用。
+
+`/api/treatment/multi` 維持原有回應格式。使用嚴格 JSON 欄位驗證的圖片辨識客戶端
+須接受這兩個新增欄位。
+
+```powershell
+curl.exe -F "file=@C:/path/to/strawberry.jpg" http://127.0.0.1:8000/api/predict
+
+$body = @{ predictions = @(
+    @{ model_label = 'leaf_scorch'; probability = 0.10 }
+    @{ model_label = 'gray_mold'; probability = 0.65 }
+    @{ model_label = 'powdery_mildew'; probability = 0.20 }
+) } | ConvertTo-Json -Depth 4
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/treatment/multi -ContentType 'application/json' -Body $body
+```
+
+兩個端點皆回傳 `predictions`。每筆包含排名、機率、病害中英文名稱與症狀，以及
+`treatments` 中的施用量、方法、產品有效成分、圖片、標籤與技術資料 PDF。
+資料庫中的驗證狀態、來源及當地登記狀態照原值回傳，整份治療資料標示為
+`reference_only`（僅供參考）。缺少病害或藥品時，該筆仍保留並附上 `issues`。
+若資料庫的 `symptoms` 或 `application_rate` 為空值，對應欄位會原樣回傳 JSON `null`。
+機率格式錯誤回傳 HTTP 422，Supabase 連線或查詢失敗回傳 HTTP 503。
+
+執行 API 回歸測試（使用模擬的模型與 Supabase 資料）：
+
+```powershell
+.venv/Scripts/python.exe -m unittest discover -s tests
+```
+
 JH Biotech（JHB）草莓病害影像辨識專案（GenAI 課程，2027 Fall）。
 本 repo 只放程式碼與分析報告，**不含影像資料集**（資料為網路蒐集，另有授權疑慮；放在本機 `JHB training dataset/`）。
 

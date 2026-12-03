@@ -1,0 +1,1191 @@
+{
+ "results": {
+  "with_conflicts": {
+   "variant": "with_conflicts",
+   "C": 0.01,
+   "T": 0.9423423391987887,
+   "acc": 0.8918099089989889,
+   "macroF1": 0.6249262007722779,
+   "val_acc": 0.8819374369323916,
+   "val_macroF1": 0.6151254668958892,
+   "ece_test_before": 0.03893414034279337,
+   "ece_test_after": 0.027594578259981673,
+   "tta_macroF1": 0.6527669699827201,
+   "tta_acc": 0.8938321536905965,
+   "macroF1_CI": [
+    0.5738549734510232,
+    0.6761957917377743
+   ],
+   "per_class": {
+    "1": {
+     "name": "Fusarium Wilt",
+     "precision": 0.5,
+     "recall": 0.25,
+     "f1": 0.3333333333333333,
+     "support": 4
+    },
+    "2": {
+     "name": "Macrophomina Crown Rot",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 2
+    },
+    "3": {
+     "name": "Gray Mold",
+     "precision": 0.916083916083916,
+     "recall": 0.916083916083916,
+     "f1": 0.916083916083916,
+     "support": 143
+    },
+    "4": {
+     "name": "Powdery mildew",
+     "precision": 0.9477124183006536,
+     "recall": 0.90625,
+     "f1": 0.9265175718849841,
+     "support": 160
+    },
+    "5": {
+     "name": "Phytophthora Crown rot",
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5,
+     "support": 10
+    },
+    "6": {
+     "name": "Verticillium Wilt",
+     "precision": 0.65,
+     "recall": 0.7222222222222222,
+     "f1": 0.6842105263157895,
+     "support": 18
+    },
+    "7": {
+     "name": "Anthracnose Leaf Spot",
+     "precision": 0.6666666666666666,
+     "recall": 0.631578947368421,
+     "f1": 0.6486486486486487,
+     "support": 19
+    },
+    "8": {
+     "name": "Angular Leaf Spot",
+     "precision": 0.925,
+     "recall": 0.961038961038961,
+     "f1": 0.9426751592356688,
+     "support": 77
+    },
+    "9": {
+     "name": "Common Leaf Spot",
+     "precision": 0.9099099099099099,
+     "recall": 0.9901960784313726,
+     "f1": 0.9483568075117371,
+     "support": 102
+    },
+    "10": {
+     "name": "Gnomonia leaf blotch",
+     "precision": 0.5,
+     "recall": 0.8888888888888888,
+     "f1": 0.64,
+     "support": 9
+    },
+    "11": {
+     "name": "Leaf Scorch",
+     "precision": 0.9918032786885246,
+     "recall": 0.9355670103092784,
+     "f1": 0.9628647214854111,
+     "support": 388
+    },
+    "12": {
+     "name": "Neopestalotiopsis Leaf Spot",
+     "precision": 0.34615384615384615,
+     "recall": 0.6923076923076923,
+     "f1": 0.46153846153846156,
+     "support": 13
+    },
+    "13": {
+     "name": "Rhizopus Fruit Rot",
+     "precision": 0.47619047619047616,
+     "recall": 0.7692307692307693,
+     "f1": 0.5882352941176471,
+     "support": 13
+    },
+    "14": {
+     "name": "Foliar nematode",
+     "precision": 0.1111111111111111,
+     "recall": 0.05263157894736842,
+     "f1": 0.07142857142857142,
+     "support": 19
+    },
+    "15": {
+     "name": "Northern Root-Knot Nematode",
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75,
+     "support": 12
+    }
+   },
+   "cm": [
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     131,
+     4,
+     2,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     145,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     5,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     13,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     2,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     74,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     101,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     3,
+     7,
+     2,
+     363,
+     6,
+     0,
+     4,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     9,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     10,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     1,
+     0,
+     1,
+     0,
+     3,
+     1,
+     4,
+     1,
+     4,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     9
+    ]
+   ],
+   "abstain_95": {
+    "tau": 0.58,
+    "margin": 0.0,
+    "val_coverage": 0.875882946518668,
+    "val_sel_acc": 0.9504608294930875,
+    "target": 0.95,
+    "test_coverage": 0.9069767441860465,
+    "test_sel_acc": 0.9464882943143813,
+    "test_n_answered": 897,
+    "per_class_abstain": {
+     "1": {
+      "name": "Fusarium Wilt",
+      "n": 4,
+      "abstained": 0
+     },
+     "2": {
+      "name": "Macrophomina Crown Rot",
+      "n": 2,
+      "abstained": 2
+     },
+     "3": {
+      "name": "Gray Mold",
+      "n": 143,
+      "abstained": 10
+     },
+     "4": {
+      "name": "Powdery mildew",
+      "n": 160,
+      "abstained": 3
+     },
+     "5": {
+      "name": "Phytophthora Crown rot",
+      "n": 10,
+      "abstained": 4
+     },
+     "6": {
+      "name": "Verticillium Wilt",
+      "n": 18,
+      "abstained": 4
+     },
+     "7": {
+      "name": "Anthracnose Leaf Spot",
+      "n": 19,
+      "abstained": 6
+     },
+     "8": {
+      "name": "Angular Leaf Spot",
+      "n": 77,
+      "abstained": 7
+     },
+     "9": {
+      "name": "Common Leaf Spot",
+      "n": 102,
+      "abstained": 3
+     },
+     "10": {
+      "name": "Gnomonia leaf blotch",
+      "n": 9,
+      "abstained": 4
+     },
+     "11": {
+      "name": "Leaf Scorch",
+      "n": 388,
+      "abstained": 27
+     },
+     "12": {
+      "name": "Neopestalotiopsis Leaf Spot",
+      "n": 13,
+      "abstained": 6
+     },
+     "13": {
+      "name": "Rhizopus Fruit Rot",
+      "n": 13,
+      "abstained": 1
+     },
+     "14": {
+      "name": "Foliar nematode",
+      "n": 19,
+      "abstained": 13
+     },
+     "15": {
+      "name": "Northern Root-Knot Nematode",
+      "n": 12,
+      "abstained": 2
+     }
+    },
+    "root_crown_abstain_frac": 0.38461538461538464,
+    "root_crown_n": 65,
+    "root_crown_sel_acc": 0.675,
+    "nonroot_abstain_frac": 0.07251082251082251
+   },
+   "abstain_90": {
+    "tau": 0.37,
+    "margin": 0.0,
+    "val_coverage": 0.9697275479313825,
+    "val_sel_acc": 0.9021852237252862,
+    "target": 0.9,
+    "test_coverage": 0.9767441860465116,
+    "test_sel_acc": 0.906832298136646,
+    "test_n_answered": 966,
+    "per_class_abstain": {
+     "1": {
+      "name": "Fusarium Wilt",
+      "n": 4,
+      "abstained": 0
+     },
+     "2": {
+      "name": "Macrophomina Crown Rot",
+      "n": 2,
+      "abstained": 0
+     },
+     "3": {
+      "name": "Gray Mold",
+      "n": 143,
+      "abstained": 2
+     },
+     "4": {
+      "name": "Powdery mildew",
+      "n": 160,
+      "abstained": 2
+     },
+     "5": {
+      "name": "Phytophthora Crown rot",
+      "n": 10,
+      "abstained": 1
+     },
+     "6": {
+      "name": "Verticillium Wilt",
+      "n": 18,
+      "abstained": 0
+     },
+     "7": {
+      "name": "Anthracnose Leaf Spot",
+      "n": 19,
+      "abstained": 1
+     },
+     "8": {
+      "name": "Angular Leaf Spot",
+      "n": 77,
+      "abstained": 7
+     },
+     "9": {
+      "name": "Common Leaf Spot",
+      "n": 102,
+      "abstained": 0
+     },
+     "10": {
+      "name": "Gnomonia leaf blotch",
+      "n": 9,
+      "abstained": 1
+     },
+     "11": {
+      "name": "Leaf Scorch",
+      "n": 388,
+      "abstained": 3
+     },
+     "12": {
+      "name": "Neopestalotiopsis Leaf Spot",
+      "n": 13,
+      "abstained": 2
+     },
+     "13": {
+      "name": "Rhizopus Fruit Rot",
+      "n": 13,
+      "abstained": 0
+     },
+     "14": {
+      "name": "Foliar nematode",
+      "n": 19,
+      "abstained": 4
+     },
+     "15": {
+      "name": "Northern Root-Knot Nematode",
+      "n": 12,
+      "abstained": 0
+     }
+    },
+    "root_crown_abstain_frac": 0.07692307692307693,
+    "root_crown_n": 65,
+    "root_crown_sel_acc": 0.48333333333333334,
+    "nonroot_abstain_frac": 0.01948051948051948
+   }
+  },
+  "drop_conflicts": {
+   "variant": "drop_conflicts",
+   "C": 0.03,
+   "T": 1.1824056385572372,
+   "acc": 0.9029322548028311,
+   "macroF1": 0.6228794798002395,
+   "val_acc": 0.9041372351160444,
+   "val_macroF1": 0.6501400249859339,
+   "ece_test_before": 0.016915506552396355,
+   "ece_test_after": 0.03943376285411468,
+   "tta_macroF1": 0.626531261981935,
+   "tta_acc": 0.9049544994944388,
+   "macroF1_CI": [
+    0.5789956325998441,
+    0.6614455699719842
+   ],
+   "per_class": {
+    "1": {
+     "name": "Fusarium Wilt",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 4
+    },
+    "2": {
+     "name": "Macrophomina Crown Rot",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 2
+    },
+    "3": {
+     "name": "Gray Mold",
+     "precision": 0.9300699300699301,
+     "recall": 0.9300699300699301,
+     "f1": 0.9300699300699301,
+     "support": 143
+    },
+    "4": {
+     "name": "Powdery mildew",
+     "precision": 0.9673202614379085,
+     "recall": 0.925,
+     "f1": 0.9456869009584664,
+     "support": 160
+    },
+    "5": {
+     "name": "Phytophthora Crown rot",
+     "precision": 0.46153846153846156,
+     "recall": 0.6,
+     "f1": 0.5217391304347826,
+     "support": 10
+    },
+    "6": {
+     "name": "Verticillium Wilt",
+     "precision": 0.6190476190476191,
+     "recall": 0.7222222222222222,
+     "f1": 0.6666666666666666,
+     "support": 18
+    },
+    "7": {
+     "name": "Anthracnose Leaf Spot",
+     "precision": 0.631578947368421,
+     "recall": 0.631578947368421,
+     "f1": 0.631578947368421,
+     "support": 19
+    },
+    "8": {
+     "name": "Angular Leaf Spot",
+     "precision": 0.9342105263157895,
+     "recall": 0.922077922077922,
+     "f1": 0.9281045751633987,
+     "support": 77
+    },
+    "9": {
+     "name": "Common Leaf Spot",
+     "precision": 0.9433962264150944,
+     "recall": 0.9803921568627451,
+     "f1": 0.9615384615384616,
+     "support": 102
+    },
+    "10": {
+     "name": "Gnomonia leaf blotch",
+     "precision": 0.6363636363636364,
+     "recall": 0.7777777777777778,
+     "f1": 0.7,
+     "support": 9
+    },
+    "11": {
+     "name": "Leaf Scorch",
+     "precision": 0.986737400530504,
+     "recall": 0.9587628865979382,
+     "f1": 0.9725490196078431,
+     "support": 388
+    },
+    "12": {
+     "name": "Neopestalotiopsis Leaf Spot",
+     "precision": 0.2857142857142857,
+     "recall": 0.6153846153846154,
+     "f1": 0.3902439024390244,
+     "support": 13
+    },
+    "13": {
+     "name": "Rhizopus Fruit Rot",
+     "precision": 0.5555555555555556,
+     "recall": 0.7692307692307693,
+     "f1": 0.6451612903225806,
+     "support": 13
+    },
+    "14": {
+     "name": "Foliar nematode",
+     "precision": 0.4166666666666667,
+     "recall": 0.2631578947368421,
+     "f1": 0.3225806451612903,
+     "support": 19
+    },
+    "15": {
+     "name": "Northern Root-Knot Nematode",
+     "precision": 0.8,
+     "recall": 0.6666666666666666,
+     "f1": 0.7272727272727273,
+     "support": 12
+    }
+   },
+   "cm": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     133,
+     2,
+     4,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     148,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     6,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     6,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     13,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     2,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     71,
+     0,
+     0,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     100,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     7,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     2,
+     4,
+     0,
+     372,
+     5,
+     0,
+     4,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     8,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     10,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     2,
+     0,
+     3,
+     3,
+     2,
+     0,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     0,
+     8
+    ]
+   ],
+   "abstain_95": {
+    "tau": 0.58,
+    "margin": 0.0,
+    "val_coverage": 0.9202825428859738,
+    "val_sel_acc": 0.9517543859649122,
+    "target": 0.95,
+    "test_coverage": 0.9130434782608695,
+    "test_sel_acc": 0.9568106312292359,
+    "test_n_answered": 903,
+    "per_class_abstain": {
+     "1": {
+      "name": "Fusarium Wilt",
+      "n": 4,
+      "abstained": 2
+     },
+     "2": {
+      "name": "Macrophomina Crown Rot",
+      "n": 2,
+      "abstained": 2
+     },
+     "3": {
+      "name": "Gray Mold",
+      "n": 143,
+      "abstained": 6
+     },
+     "4": {
+      "name": "Powdery mildew",
+      "n": 160,
+      "abstained": 11
+     },
+     "5": {
+      "name": "Phytophthora Crown rot",
+      "n": 10,
+      "abstained": 5
+     },
+     "6": {
+      "name": "Verticillium Wilt",
+      "n": 18,
+      "abstained": 4
+     },
+     "7": {
+      "name": "Anthracnose Leaf Spot",
+      "n": 19,
+      "abstained": 3
+     },
+     "8": {
+      "name": "Angular Leaf Spot",
+      "n": 77,
+      "abstained": 7
+     },
+     "9": {
+      "name": "Common Leaf Spot",
+      "n": 102,
+      "abstained": 3
+     },
+     "10": {
+      "name": "Gnomonia leaf blotch",
+      "n": 9,
+      "abstained": 5
+     },
+     "11": {
+      "name": "Leaf Scorch",
+      "n": 388,
+      "abstained": 19
+     },
+     "12": {
+      "name": "Neopestalotiopsis Leaf Spot",
+      "n": 13,
+      "abstained": 6
+     },
+     "13": {
+      "name": "Rhizopus Fruit Rot",
+      "n": 13,
+      "abstained": 2
+     },
+     "14": {
+      "name": "Foliar nematode",
+      "n": 19,
+      "abstained": 8
+     },
+     "15": {
+      "name": "Northern Root-Knot Nematode",
+      "n": 12,
+      "abstained": 3
+     }
+    },
+    "root_crown_abstain_frac": 0.36923076923076925,
+    "root_crown_n": 65,
+    "root_crown_sel_acc": 0.6341463414634146,
+    "nonroot_abstain_frac": 0.0670995670995671
+   },
+   "abstain_90": {
+    "tau": 0.3,
+    "margin": 0.0,
+    "val_coverage": 0.9949545913218971,
+    "val_sel_acc": 0.9066937119675457,
+    "target": 0.9,
+    "test_coverage": 0.993933265925177,
+    "test_sel_acc": 0.9074262461851476,
+    "test_n_answered": 983,
+    "per_class_abstain": {
+     "1": {
+      "name": "Fusarium Wilt",
+      "n": 4,
+      "abstained": 0
+     },
+     "2": {
+      "name": "Macrophomina Crown Rot",
+      "n": 2,
+      "abstained": 0
+     },
+     "3": {
+      "name": "Gray Mold",
+      "n": 143,
+      "abstained": 0
+     },
+     "4": {
+      "name": "Powdery mildew",
+      "n": 160,
+      "abstained": 0
+     },
+     "5": {
+      "name": "Phytophthora Crown rot",
+      "n": 10,
+      "abstained": 0
+     },
+     "6": {
+      "name": "Verticillium Wilt",
+      "n": 18,
+      "abstained": 0
+     },
+     "7": {
+      "name": "Anthracnose Leaf Spot",
+      "n": 19,
+      "abstained": 0
+     },
+     "8": {
+      "name": "Angular Leaf Spot",
+      "n": 77,
+      "abstained": 1
+     },
+     "9": {
+      "name": "Common Leaf Spot",
+      "n": 102,
+      "abstained": 0
+     },
+     "10": {
+      "name": "Gnomonia leaf blotch",
+      "n": 9,
+      "abstained": 0
+     },
+     "11": {
+      "name": "Leaf Scorch",
+      "n": 388,
+      "abstained": 3
+     },
+     "12": {
+      "name": "Neopestalotiopsis Leaf Spot",
+      "n": 13,
+      "abstained": 0
+     },
+     "13": {
+      "name": "Rhizopus Fruit Rot",
+      "n": 13,
+      "abstained": 0
+     },
+     "14": {
+      "name": "Foliar nematode",
+      "n": 19,
+      "abstained": 2
+     },
+     "15": {
+      "name": "Northern Root-Knot Nematode",
+      "n": 12,
+      "abstained": 0
+     }
+    },
+    "root_crown_abstain_frac": 0.03076923076923077,
+    "root_crown_n": 65,
+    "root_crown_sel_acc": 0.5079365079365079,
+    "nonroot_abstain_frac": 0.004329004329004329
+   }
+  }
+ },
+ "grids": {
+  "with_conflicts": {
+   "C": 0.01,
+   "val_macroF1": 0.6151254668958892,
+   "grid": {
+    "0.0001": 0.5208550871605405,
+    "0.0003": 0.5438624305078748,
+    "0.001": 0.5579991145138288,
+    "0.003": 0.6050144925706279,
+    "0.01": 0.6151254668958892,
+    "0.03": 0.5982033900407198,
+    "0.1": 0.5954328228065665,
+    "1": 0.5766949377733557
+   }
+  },
+  "drop_conflicts": {
+   "C": 0.03,
+   "val_macroF1": 0.6501400249859339,
+   "grid": {
+    "0.0001": 0.5195313041975257,
+    "0.0003": 0.5733870865118358,
+    "0.001": 0.5956697465104496,
+    "0.003": 0.6262058146270418,
+    "0.01": 0.6430037995929276,
+    "0.03": 0.6501400249859339,
+    "0.1": 0.6429304653710214,
+    "1": 0.627595136313773
+   }
+  }
+ },
+ "main": "drop_conflicts",
+ "ctrl_metadata": {
+  "acc": 0.5237613751263903,
+  "macroF1": 0.16701804693849637
+ },
+ "ctrl_border": {
+  "acc": 0.5429726996966633,
+  "macroF1": 0.23252273492166226
+ },
+ "run_metadata": {
+  "date": "2026-12-03",
+  "dataset_images": 6609,
+  "classes": 15,
+  "corrupt_images": 0,
+  "split_counts": {
+   "train": 4629,
+   "val": 991,
+   "test": 989
+  },
+  "label_conflict_images": 159,
+  "label_conflict_groups": 60,
+  "backbone": "facebook/dinov2-small",
+  "feature_dimensions": 768,
+  "feature_views": [
+   "plain",
+   "flip",
+   "vflip",
+   "rot90"
+  ],
+  "model_selection": "Highest validation macro-F1 across with_conflicts and drop_conflicts variants."
+ }
+}

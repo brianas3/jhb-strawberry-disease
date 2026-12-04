@@ -9,6 +9,8 @@ reports/redteam_grids/
 reports/aug_preview/
 reports/clean_split/
 .venv/
+.env
+.env.*
 .vscode/
 JHB training dataset/
 splits/manifest_backup.csv

@@ -1,12 +1,16 @@
 """HTTP endpoints for image recognition and treatment lookup."""
 
 import logging
+import os
 from io import BytesIO
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
@@ -15,6 +19,12 @@ from .treatments import TreatmentDatabaseError, lookup_treatments
 
 app = FastAPI(title="JHB Strawberry Disease API")
 logger = logging.getLogger(__name__)
+
+# Optional: browsers on another origin (a dev server, a phone build) may call the API.
+# Set CORS_ALLOW_ORIGINS to a comma-separated list of origins. Unset (the default) allows none.
+_cors_origins = [o.strip() for o in os.environ.get("CORS_ALLOW_ORIGINS", "").split(",") if o.strip()]
+if _cors_origins:
+    app.add_middleware(CORSMiddleware, allow_origins=_cors_origins, allow_methods=["POST"], allow_headers=["*"])
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_IMAGE_PIXELS = 25_000_000
 
@@ -82,3 +92,10 @@ def predict_image(file: UploadFile):
         "image_suitability_status": "not_evaluated",
         "prediction_use": "research_only",
     }
+
+
+# The Flutter web app (app/, built with `flutter build web`) is served from the same origin as the API, so the
+# browser needs no CORS and no API address. Mounted last so every /api route and /docs take priority.
+_WEB_DIR = Path(__file__).resolve().parents[1] / "app" / "build" / "web"
+if _WEB_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=_WEB_DIR, html=True), name="web")

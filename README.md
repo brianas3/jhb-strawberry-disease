@@ -1,5 +1,11 @@
 # JHB 草莓病害影像分類：目前進度
 
+## 網頁前端（Strawberry Disease Advisor）
+
+`app/` 是沿用另一組（害蟲偵測）Flutter 前端設計改寫的病害辨識網頁：上傳 → 預覽 → Top-3 病害與信心度 → 病害資訊 → 治療選項（僅供參考）→ 本機歷史紀錄。
+建置與啟動：`cd app && flutter pub get && flutter build web --release`，回到根目錄執行 `scripts/serve.sh`（讀取 `.env` 的 `SUPABASE_URL`、`SUPABASE_KEY`），開啟 http://127.0.0.1:8000/。
+架構、測試結果與未解決問題見 [`docs/FRONTEND_INTEGRATION.md`](docs/FRONTEND_INTEGRATION.md)。
+
 ## 病害辨識與藥品查詢 API
 
 在專案根目錄執行以下 PowerShell 指令。從 Supabase Dashboard 複製專案的

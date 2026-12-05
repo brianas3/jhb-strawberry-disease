@@ -3,7 +3,50 @@
 ## 網頁前端（Strawberry Disease Advisor）
 
 `app/` 是沿用另一組（害蟲偵測）Flutter 前端設計改寫的病害辨識網頁：上傳 → 預覽 → Top-3 病害與信心度 → 病害資訊 → 治療選項（僅供參考）→ 本機歷史紀錄。
-建置與啟動：`cd app && flutter pub get && flutter build web --release`，回到根目錄執行 `scripts/serve.sh`（讀取 `.env` 的 `SUPABASE_URL`、`SUPABASE_KEY`），開啟 http://127.0.0.1:8000/。
+網頁由後端一起提供（同一個網址），所以只要啟動後端就能開啟前端。
+
+### 如何開啟前端（第一次）
+
+需要：Python 3.11、[Flutter SDK](https://docs.flutter.dev/get-started/install)（Mac：`brew install --cask flutter`）、Supabase 的 publishable（或 `anon`）key，向 Brian 或從 Supabase Dashboard 取得。**不要使用 service-role key，也不要把 key 寫進程式碼或 commit。**
+
+1. 後端環境（只需做一次，指令同上方 API 區段）：建立 `.venv` 並安裝 `requirements.txt`。
+2. 建置前端（只需做一次，改了 `app/` 才要重建）：
+
+   ```bash
+   cd app
+   flutter pub get
+   flutter build web --release
+   cd ..
+   ```
+
+3. 啟動後端與網頁：
+
+   - **Mac / Linux**：在專案根目錄建立 `.env`（已被 git 忽略），內容兩行：
+
+     ```
+     SUPABASE_URL=https://keboporvyptymosnrcdv.supabase.co
+     SUPABASE_KEY=<你的 publishable key>
+     ```
+
+     然後執行 `scripts/serve.sh`。
+   - **Windows PowerShell**：
+
+     ```powershell
+     $env:SUPABASE_URL = 'https://keboporvyptymosnrcdv.supabase.co'
+     $env:SUPABASE_KEY = Read-Host 'Supabase publishable key'
+     .venv/Scripts/python.exe -m uvicorn src.api:app
+     ```
+
+4. 瀏覽器開啟 **http://127.0.0.1:8000/**（API 文件在 `/docs`）。
+
+使用提醒：
+
+- 第一次辨識要載入 DINOv2 模型（第一次還要從 Hugging Face 下載），約 30 秒到數分鐘，之後很快。
+- 看到「Treatment information is unavailable」代表後端連不上 Supabase，請檢查 key 與網路。
+- 若網址打開是 API 的 404 而不是網頁，代表尚未執行步驟 2（`app/build/web` 不存在）。
+- 在手機上看：手機與電腦連同一個 Wi-Fi，後端加 `--host 0.0.0.0`（Mac/Linux 用 `HOST=0.0.0.0 scripts/serve.sh`），手機開 `http://<電腦 IP>:8000/`；相機功能需要 HTTPS，因此手機上請用「上傳照片」。
+- 測試前端：`cd app && flutter test`。
+
 架構、測試結果與未解決問題見 [`docs/FRONTEND_INTEGRATION.md`](docs/FRONTEND_INTEGRATION.md)。
 
 ## 病害辨識與藥品查詢 API
